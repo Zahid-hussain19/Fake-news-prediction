@@ -1,0 +1,50 @@
+@app.get("/", response_class=HTMLResponse)
+async def home():
+    return """
+    <html>
+    <head>
+        <title>Fake News Detector</title>
+        <link rel="stylesheet" href="/static/style.css">
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                text-align: center;
+                margin-top: 50px;
+                background-color: #f7f7f7;
+            }
+            h1 {
+                color: #333;
+            }
+            textarea {
+                width: 80%;
+                padding: 10px;
+                font-size: 16px;
+            }
+            input[type=submit] {
+                padding: 10px 20px;
+                font-size: 16px;
+                background-color: #007BFF;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+            input[type=submit]:hover {
+                background-color: #0056b3;
+            }
+            .prediction {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 30px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Fake News Detector</h1>
+        <form action="/predict" method="post">
+            <textarea name="text" rows="5" cols="60" placeholder="Enter a statement..."></textarea><br><br>
+            <input type="submit" value="Check News">
+        </form>
+    </body>
+    </html>
+    
